@@ -3,32 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>เข้าร่วมกลุ่มเทสเตอร์ - Clay Marble Run</title>
+  <title>เข้าร่วมทดสอบเกม - Clay Marble Run</title>
 
   <!-- Open Graph สำหรับแสดงพรีวิวเวลาแชร์บน Facebook / LINE -->
-  <meta property="og:title" content="เข้าร่วมกลุ่มเทสเตอร์เกม Clay Marble Run">
-  <meta property="og:description" content="กดลิงก์เพื่อเข้า Google Group สำหรับทดสอบเกม Clay Marble Run (Closed Testing)">
+  <meta property="og:title" content="เข้าร่วมทดสอบเกม Clay Marble Run (Closed Testing)">
+  <meta property="og:description" content="ทำตาม 2 ขั้นตอนง่ายๆ: เข้ากลุ่ม Google Group และดาวน์โหลดเกมผ่าน Google Play Store">
   <meta property="og:type" content="website">
 
   <style>
     :root {
       --bg: #f4f4f5;
       --card: #ffffff;
+      --card-sub: #f8fafc;
+      --border: #e4e4e7;
       --text: #18181b;
       --muted: #52525b;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --play: #01875f;
+      --play-hover: #016e4d;
       --secondary: #e4e4e7;
+      --badge-bg: #dbeafe;
+      --badge-text: #1d4ed8;
+      --badge-play-bg: #d1fae5;
+      --badge-play-text: #047857;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #09090b;
-        --card: #18181b;
-        --text: #fafafa;
-        --muted: #a1a1aa;
-        --secondary: #27272a;
-      }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --card: #18181b;
+      --card-sub: #27272a;
+      --border: #3f3f46;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --secondary: #27272a;
+      --badge-bg: #1e3a8a;
+      --badge-text: #bfdbfe;
+      --badge-play-bg: #064e3b;
+      --badge-play-text: #a7f3d0;
     }
+
+    * { box-sizing: border-box; }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
@@ -39,67 +55,254 @@
       background: var(--bg);
       color: var(--text);
       padding: 20px;
-      box-sizing: border-box;
+      transition: background 0.2s, color 0.2s;
     }
+
     .card {
       background: var(--card);
+      border: 1px solid var(--border);
       padding: 28px 24px;
-      border-radius: 16px;
-      max-width: 400px;
+      border-radius: 20px;
+      max-width: 440px;
       width: 100%;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.25rem;
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
     }
-    p {
+
+    .brand {
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--muted);
-      line-height: 1.6;
-      font-size: 0.95rem;
-      margin: 0 0 20px;
     }
+
+    .theme-toggle {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.92rem;
+      margin: 0 0 22px;
+      text-align: center;
+    }
+
+    .step-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .badge-play {
+      background: var(--badge-play-bg);
+      color: var(--badge-play-text);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .step-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
     .btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
       padding: 12px 16px;
-      margin-top: 10px;
       border: none;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      box-sizing: border-box;
-      transition: opacity 0.2s;
+      transition: background 0.2s, opacity 0.2s;
     }
-    .btn:active { opacity: 0.85; }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .btn-secondary {
-      background: var(--secondary);
-      color: var(--text);
-    }
+
+    .btn:active { opacity: 0.88; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-play { background: var(--play); color: #ffffff; }
+    .btn-play:hover { background: var(--play-hover); }
+    .btn-secondary { background: var(--secondary); color: var(--text); margin-top: 10px; }
     .hidden { display: none; }
+
     .status {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 0.85rem;
       color: #16a34a;
+      text-align: center;
       min-height: 20px;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
   <div id="ios-guide" class="card hidden">
-    <h2>เปิดใน Safari เพื่อเข้าร่วมกลุ่ม</h2>
-    <p>
+    <div class="top-bar">
+      <span class="brand">TaoDev • Closed Testing</span>
+      <button class="theme-toggle" onclick="toggleTheme()">สลับธีม</button>
+    </div>
+    <h1>เปิดในเบราว์เซอร์ภายนอก</h1>
+    <p class="subtitle">
       แอปนี้ไม่อนุญาตให้ล็อกอิน Google โดยตรง<br>
       กรุณาแตะปุ่ม <strong>•••</strong> (มุมขวาบนหรือล่าง) แล้วเลือก <strong>"เปิดในเบราว์เซอร์ภายนอก"</strong>
     </p>
-    <button class="btn btn-primary" onclick="copyLink()">คัดลอกลิงก์ไปวางใน Safari</button>
-    <a id="direct-link" class="btn btn-secondary" href="#">ลองเปิดลิงก์โดยตรง</a>
+    <button class="btn btn-primary" onclick="copyCurrentLink()">คัดลอกลิงก์หน้านี้</button>
+    <button class="btn btn-secondary" onclick="showMainCard()">ดูหน้าขั้นตอนการเข้าร่วมต่อ</button>
     <div id="copy-status" class="status"></div>
   </div>
+
+  <div id="main-card" class="card">
+    <div class="top-bar">
+      <span class="brand">TaoDev • Closed Testing</span>
+      <button class="theme-toggle" onclick="toggleTheme()">สลับธีม</button>
+    </div>
+
+    <h1>Clay Marble Run</h1>
+    <p class="subtitle">เข้าร่วมทดสอบเกมง่ายๆ เพียง 2 ขั้นตอน (ใช้บัญชี Google เดียวกันทั้ง 2 ขั้นตอน)</p>
+
+    <div class="step-box">
+      <div class="step-header">
+        <span class="badge">ขั้นตอนที่ 1</span>
+        <span class="step-title">เข้าร่วมกลุ่มเทสเตอร์</span>
+      </div>
+      <p class="step-desc">กดปุ่มด้านล่าง แล้วกด <strong>"Join group" (เข้าร่วมกลุ่ม)</strong> เพื่อรับสิทธิ์ดาวน์โหลดเกม</p>
+      <a id="group-link" class="btn btn-primary" href="https://groups.google.com/g/clay-marble-run-testers" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        เข้าร่วม Google Group
+      </a>
+    </div>
+
+    <div class="step-box">
+      <div class="step-header">
+        <span class="badge badge-play">ขั้นตอนที่ 2</span>
+        <span class="step-title">ดาวน์โหลดเกม (Android)</span>
+      </div>
+      <p class="step-desc">หลังเข้ากลุ่มแล้ว กดปุ่มด้านล่างเพื่อโหลดเกม Clay Marble Run จาก Google Play Store</p>
+      <a id="playstore-link" class="btn btn-play" href="https://play.google.com/store/apps/details?id=YOUR_PACKAGE_NAME" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.515.222-.995.609-1.33zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+        ดาวน์โหลดบน Google Play
+      </a>
+    </div>
+
+    <p class="note">
+      หากกดลิงก์ Google Play แล้วขึ้น "ไม่พบรายการ" ให้ตรวจสอบว่าได้กดเข้ากลุ่มในขั้นตอนที่ 1 ด้วยบัญชี Gmail เดียวกับ Play Store แล้ว
+    </p>
+  </div>
+
+  <script>
+    const CONFIG = {
+      groupUrl: "https://groups.google.com/g/clay-marble-run-testers",
+      playStoreUrl: "https://play.google.com/store/apps/details?id=YOUR_PACKAGE_NAME"
+    };
+
+    document.getElementById("group-link").href = CONFIG.groupUrl;
+    document.getElementById("playstore-link").href = CONFIG.playStoreUrl;
+
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const savedTheme = localStorage.getItem("theme") || (prefersDark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", savedTheme);
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    }
+
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    const isFacebookOrIG = /FBAN|FBAV|Instagram|TikTok/i.test(ua);
+    const isLine = /Line/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    const currentUrl = window.location.href.split("?")[0];
+    const urlWithoutProtocol = currentUrl.replace(/^https?:\/\//, "");
+
+    if (isLine && !window.location.search.includes("openExternalBrowser=1")) {
+      window.location.replace(currentUrl + "?openExternalBrowser=1");
+    } else if (isFacebookOrIG && isAndroid) {
+      const intentUrl = "intent://" + urlWithoutProtocol + "#Intent;scheme=https;package=com.android.chrome;end";
+      window.location.replace(intentUrl);
+    } else if (isFacebookOrIG && isIOS) {
+      document.getElementById("main-card").classList.add("hidden");
+      document.getElementById("ios-guide").classList.remove("hidden");
+    }
+
+    function showMainCard() {
+      document.getElementById("ios-guide").classList.add("hidden");
+      document.getElementById("main-card").classList.remove("hidden");
+    }
+
+    function copyCurrentLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentUrl).then(() => {
+          document.getElementById("copy-status").textContent = "คัดลอกลิงก์แล้ว! นำไปวางใน Safari ได้เลยครับ";
+        });
+      } else {
+        prompt("คัดลอกลิงก์ด้านล่างไปวางใน Safari:", currentUrl);
+      }
+    }
+  </script>
+</body>
+</html>
